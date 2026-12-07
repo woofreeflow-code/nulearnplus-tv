@@ -3,45 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뉴런플러스 공유오피스 입주사</title>
+<title>뉴런플러스 공유오피스</title>
+<link rel="icon" href="logo.png">
 <style>
-  html,body{margin:0;height:100%;background:#0f1115;color:#f2f2f2;overflow:hidden;
+  :root{--bg:#111214;--panel:#1a1c20;--line:#2a2d33;--text:#f2f2f2;--sub:#9aa0a8;--acc:#F5A31A}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden;
     font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
-  .wrap{height:100vh;display:flex;flex-direction:column;padding:3.2vh 3.5vw;box-sizing:border-box}
-  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #3a3f4a;padding-bottom:1.6vh}
-  h1{margin:0;font-size:4.6vh;font-weight:800;letter-spacing:-.02em}
-  h1 small{display:block;font-size:2.3vh;font-weight:500;color:#9aa3b2;margin-bottom:.6vh;letter-spacing:.2em}
+  .wrap{height:100vh;display:flex;flex-direction:column;padding:3vh 3.5vw;box-sizing:border-box}
+
+  header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.6vh;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:1.4vw}
+  .brand img{height:7.5vh;background:#f2f2f2;border-radius:1.2vh;padding:.8vh;box-sizing:border-box}
+  .brand small{display:block;font-size:2vh;font-weight:700;color:var(--acc);letter-spacing:.25em;margin-bottom:.4vh}
+  .brand h1{margin:0;font-size:4.4vh;font-weight:800;letter-spacing:-.02em}
   #clock{font-size:3.6vh;font-weight:700;color:#cfd5df;text-align:right}
-  #clock small{display:block;font-size:2vh;font-weight:500;color:#9aa3b2}
-  main{flex:1;min-height:0;padding:2.4vh 0}
+  #clock small{display:block;font-size:2vh;font-weight:500;color:var(--sub)}
+  #dots{display:flex;gap:.6vw;margin-top:1.2vh;justify-content:flex-end}
+  #dots i{width:2.2vw;height:.5vh;background:var(--line);border-radius:1vh}
+  #dots i.on{background:var(--acc)}
+
+  main{flex:1;min-height:0;position:relative;margin:2.2vh 0}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+  .slide.on{opacity:1}
+
+  /* A. 입주사 */
   #list{list-style:none;margin:0;padding:0;columns:4;column-gap:3vw;height:100%}
-  #list li{break-inside:avoid;padding:.35em 0;border-bottom:1px solid #22262e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  footer{display:flex;justify-content:space-between;font-size:2.4vh;color:#9aa3b2;border-top:2px solid #3a3f4a;padding-top:1.4vh}
-  footer b{color:#f2f2f2}
+  #list li{break-inside:avoid;padding:.35em 0;border-bottom:1px solid #1f2227;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* B. 소개 */
+  .about{display:flex;flex-direction:column;justify-content:center;height:100%}
+  .about .big{font-size:6.4vh;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:0}
+  .about .big b{color:var(--acc)}
+  .about .eq{font-size:2.4vh;color:var(--sub);margin:1.8vh 0 4.5vh;letter-spacing:.05em}
+  .about h3{font-size:2.3vh;color:var(--sub);font-weight:600;margin:0 0 1.6vh}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+  .card{background:var(--panel);border-top:3px solid var(--acc);padding:2.6vh 1.8vw;font-size:3.3vh;font-weight:700}
+  .about .welcome{font-size:2.9vh;line-height:1.7;margin-top:4vh;color:#d9dde3}
+  .tag{display:inline-block;font-size:2.2vh;font-weight:700;color:var(--bg);background:var(--acc);padding:.3vh .8vw;border-radius:.6vh;margin-right:.8vw;vertical-align:middle}
+
+  /* C. 입주 안내 */
+  .join{display:flex;flex-direction:column;justify-content:center;height:100%}
+  .join .big{font-size:5.6vh;font-weight:800;margin:0 0 4vh}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+  .plan{background:var(--panel);padding:3.6vh 2.4vw}
+  .plan h2{margin:0 0 .6vh;font-size:4.4vh}
+  .plan h2 span{color:var(--acc)}
+  .plan p{margin:0 0 2.4vh;color:var(--sub);font-size:2.4vh}
+  .plan ul{margin:0;padding:0;list-style:none}
+  .plan li{font-size:3vh;padding:1vh 0;border-top:1px solid var(--line)}
+  .join .note{margin-top:3.6vh;font-size:2.8vh;color:#d9dde3}
+  .join .note b{color:var(--acc)}
+
+  /* 하단 QR (모든 화면 고정) */
+  footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1.8vh}
+  .contact{font-size:2.5vh;color:var(--sub);line-height:1.6}
+  .contact b{color:var(--text);font-size:3vh}
+  .qrs{display:flex;gap:2.4vw}
+  .qr{display:flex;align-items:center;gap:1vw}
+  .qr img{height:12vh;width:12vh;background:#fff;padding:.5vh;box-sizing:border-box;border-radius:.6vh}
+  .qr div{font-size:2.5vh;font-weight:700;line-height:1.35}
+  .qr div small{display:block;font-size:1.9vh;font-weight:500;color:var(--sub)}
+  .qr.kakao div{color:var(--acc)}
+
+  /* 폰으로 QR 찍고 들어온 경우: 입주사 명단만, 스크롤 */
+  @media (max-width:800px){
+    html,body{overflow:auto}
+    .wrap{height:auto;padding:20px 18px}
+    .brand img{height:44px;padding:5px;border-radius:8px} .brand small{font-size:11px} .brand h1{font-size:20px}
+    #clock,#dots,footer,.slide:not(#sA){display:none}
+    main{margin:16px 0}
+    .slide{position:static;opacity:1}
+    #list{columns:1;height:auto;font-size:16px!important}
+    .wrap #find{display:block}
+  }
+  /* 검색칸 (폰에서만 보임) */
+  #find{display:none;margin:16px 0 0}
+  #q{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);outline:none;font-family:inherit}
+  #q:focus{border-color:var(--acc)}
+  #hit{font-size:13px;color:var(--sub);margin-top:8px}
+  #hit b{color:var(--acc)}
+  #list li mark{background:none;color:var(--acc);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><small>NEURON PLUS</small>뉴런플러스 공유오피스 입주사</h1>
-    <div id="clock"></div>
+    <div class="brand">
+      <img src="logo.png" alt="N+">
+      <div><small>NULEARN PLUS</small><h1 id="title">공유오피스 입주사</h1></div>
+    </div>
+    <div><div id="clock"></div><div id="dots"><i></i><i></i><i></i></div></div>
   </header>
-  <main><ul id="list"></ul></main>
-  <footer><span>입주사 <b id="cnt"></b>곳 · 가나다순</span><span>공유오피스 입주 문의 환영</span></footer>
+
+  <main>
+    <section class="slide" id="sA" data-title="공유오피스 입주사" data-sec="40">
+      <div id="find"><input id="q" type="search" placeholder="회사 이름 또는 대표자 이름으로 찾기" autocomplete="off"><div id="hit"></div></div>
+      <ul id="list"></ul>
+    </section>
+
+    <section class="slide" id="sB" data-title="뉴런플러스를 소개합니다" data-sec="15">
+      <div class="about">
+        <p class="big">공간 공유 그 이상,<br><b>지식과 사람의 연결</b>을 만들어갑니다.</p>
+        <p class="eq">NULEARN PLUS = NEURON(연결) + LEARN(배움)</p>
+        <h3>운영자의 요즘 관심사</h3>
+        <div class="cards">
+          <div class="card">부동산 투자 &amp; 개발</div>
+          <div class="card">공간 임대 사업</div>
+          <div class="card">AI 업무 자동화</div>
+        </div>
+        <p class="welcome"><span class="tag">북클럽 운영 중</span>비슷한 관심사를 가진 분, 일과 삶에 대해 함께 나누고 싶은 분 모두 환영합니다.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="sC" data-title="입주 안내" data-sec="15">
+      <div class="join">
+        <p class="big">함께 일할 입주사를 기다립니다</p>
+        <div class="plans">
+          <div class="plan">
+            <h2><span>상주</span> 사무 공간</h2>
+            <p>바로 출근해서 일할 수 있는 공간</p>
+            <ul><li>편안하고 따뜻한 업무 공간</li><li>회의실 이용</li><li>입주사 네트워크·북클럽</li></ul>
+          </div>
+          <div class="plan">
+            <h2><span>비상주</span> 사업자 주소</h2>
+            <p>사업자등록 주소가 필요한 분</p>
+            <ul><li>사업자등록 주소 제공</li><li>우편물 수령·안내</li><li>방문 없이 전자계약으로 입주</li></ul>
+          </div>
+        </div>
+        <p class="note">자리·비용 문의는 <b>카카오톡 상담</b>으로 편하게 남겨주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contact">입주 문의<br><b>070-8898-8812</b></div>
+    <div class="qrs">
+      <div class="qr"><img src="qr-list.svg" alt=""><div>입주사 명단<small>폰으로 보기</small></div></div>
+      <div class="qr"><img src="qr-about.svg" alt=""><div>뉴런플러스 소개<small>홈페이지</small></div></div>
+      <div class="qr kakao"><img src="qr-kakao.svg" alt=""><div>카카오톡 상담<small>바로 채팅 연결</small></div></div>
+    </div>
+  </footer>
 </div>
 <script>
 // 노션 입주사 명단은 앱스스크립트 웹앱이 내려준다 (?format=json)
 var API = "https://script.google.com/macros/s/AKfycbwxeBz_hwVJkiFzo2lhkIRlzV5yAZ0ZTQHg6T9dACKqfbE_pf-EUWrCAQfg7swkRP6d/exec?format=json";
 var ul = document.getElementById("list");
+var mobile = function(){ return window.innerWidth <= 800; };
+
+var ALL = [], q = document.getElementById("q");
 function draw(list){
-  list = list.slice().sort(function(a,b){return a.localeCompare(b,"ko")});
+  ALL = list.slice().sort(function(a,b){return a.localeCompare(b,"ko")});
+  document.getElementById("sA").dataset.title = "공유오피스 입주사 " + ALL.length + "곳";
+  if (cur === 0) document.getElementById("title").textContent = document.getElementById("sA").dataset.title;
+  render();
+}
+// 검색: 띄어쓰기·대소문자 무시, 초성(ㄷㅇ)도 됨
+var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function norm(s){ return s.toLowerCase().replace(/\s+/g, ""); }
+function cho(s){ return s.replace(/[가-힣]/g, function(c){ return CHO[Math.floor((c.charCodeAt(0) - 44032) / 588)]; }); }
+function match(name, k){
+  if (!k) return true;
+  var n = norm(name);
+  return n.indexOf(k) >= 0 || (/^[ㄱ-ㅎ]+$/.test(k) && cho(n).indexOf(k) >= 0);
+}
+// 사람 이름 검색: 이름을 다 넣으면(한글 2~5자) 서버에 물어 그 사람의 사업자명만 받는다
+var BYWHO = [], whoTimer = null, whoKey = "";
+function askWho(k){
+  clearTimeout(whoTimer);
+  if (!/^[가-힣]{2,5}$/.test(k)) { BYWHO = []; whoKey = ""; return; }
+  if (k === whoKey) return;
+  whoTimer = setTimeout(function(){
+    whoKey = k;
+    fetch(API + "&who=" + encodeURIComponent(k)).then(function(r){return r.json()})
+      .then(function(j){ if (norm(q.value) === k) { BYWHO = j.found || []; render(true); } })
+      .catch(function(){});
+  }, 500);
+}
+function render(fromWho){
+  var k = norm(q.value), shown = ALL.filter(function(n){ return match(n, k); });
+  if (fromWho !== true) { if (k !== whoKey) BYWHO = []; askWho(k); }
+  BYWHO.forEach(function(n){ if (shown.indexOf(n) < 0) shown.push(n); });
   ul.innerHTML = "";
-  list.forEach(function(n){var li=document.createElement("li");li.textContent=n;ul.appendChild(li)});
-  document.getElementById("cnt").textContent = list.length;
+  shown.forEach(function(n){
+    var li = document.createElement("li"), i = k && !/^[ㄱ-ㅎ]+$/.test(k) ? n.toLowerCase().indexOf(q.value.trim().toLowerCase()) : -1;
+    if (i >= 0) { var t = q.value.trim().length;
+      li.append(n.slice(0, i)); var m = document.createElement("mark"); m.textContent = n.slice(i, i + t); li.append(m, n.slice(i + t)); }
+    else li.textContent = n;
+    ul.appendChild(li);
+  });
+  document.getElementById("hit").innerHTML = !k ? "" : shown.length
+    ? "<b>" + shown.length + "곳</b> 찾았어요" : "찾는 회사가 없어요. 이름을 다시 확인해 주세요.";
   fit();
 }
+q.addEventListener("input", render);
 // 화면에 꽉 차게 글자 크기 자동 맞춤 (TV 해상도가 달라도 한 화면에)
 function fit(){
+  if (mobile()) return;
   var box = ul.parentNode, lo = 8, hi = 80;
   while (hi - lo > 0.5) {
     var mid = (lo + hi) / 2; ul.style.fontSize = mid + "px";
@@ -54,6 +212,14 @@ function tick(){
   var hh = ("0"+d.getHours()).slice(-2), mm = ("0"+d.getMinutes()).slice(-2);
   document.getElementById("clock").innerHTML = "<small>"+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+w+")</small>"+hh+":"+mm;
 }
+// 화면 전환 A(입주사) → B(소개) → C(입주 안내)
+var slides = document.querySelectorAll(".slide"), dots = document.querySelectorAll("#dots i"), cur = 0;
+function show(i){
+  cur = i;
+  slides.forEach(function(s,k){ s.classList.toggle("on", k===i); dots[k].classList.toggle("on", k===i); });
+  document.getElementById("title").textContent = slides[i].dataset.title;
+  if (!mobile()) setTimeout(function(){ show((i+1) % slides.length); }, slides[i].dataset.sec * 1000);
+}
 // 실패하면 지금 화면 그대로 두고, 1분 뒤 다시 시도
 function load(){
   fetch(API).then(function(r){return r.json()})
@@ -62,7 +228,10 @@ function load(){
 }
 tick(); setInterval(tick, 10000);
 window.addEventListener("resize", fit);
-load(); setInterval(load, 600000);
+// 미리보기용: 주소 끝 #1, #2 → 그 화면에 멈춤
+var fix = /^#[0-2]$/.test(location.hash) ? +location.hash[1] : -1;
+if (fix >= 0) { mobile = function(){ return false; }; slides.forEach(function(s){ s.dataset.sec = 86400; }); }
+show(fix >= 0 ? fix : 0); load(); setInterval(load, 600000);
 </script>
 </body>
 </html>
