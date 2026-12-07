@@ -178,8 +178,8 @@ var API = "https://script.google.com/macros/s/AKfycbwxeBz_hwVJkiFzo2lhkIRlzV5yAZ
 var ul = document.getElementById("list");
 var mobile = function(){ return window.innerWidth <= 800; };
 
-// 법인 약자 (주)(유) 등은 정렬·검색에서 빼고, 화면엔 작게 앞에 붙인다
-var PRE = /^\((주|유|재|사|복|농)\)/;
+// 법인 약자 (주)(유) 등·'사회복지법인'은 정렬·검색에서 빼고, 화면엔 작게 앞에 붙인다
+var PRE = /^(\((주|유|재|사|농)\)|사회복지법인 )/;
 function bare(n){ return n.replace(PRE, ""); }
 
 var ALL = [], q = document.getElementById("q");
