@@ -17,14 +17,14 @@
   .brand small{display:block;font-size:2vh;font-weight:700;color:var(--acc);letter-spacing:.25em;margin-bottom:.4vh}
   .brand h1{margin:0;font-size:4.4vh;font-weight:800;letter-spacing:-.02em}
   .side{text-align:right}
-  #clock{font-size:3.4vh;font-weight:700;color:#cfd5df}
-  #clock small{font-size:2vh;font-weight:500;color:var(--sub);margin-right:.8vw}
+  #clock{font-size:3.6vh;font-weight:700;color:#cfd5df}
+  #clock small{display:block;font-size:2vh;font-weight:500;color:var(--sub)}
 
-  /* 화면 바꾸기 버튼 */
-  #tabs{display:flex;gap:.6vw;margin-top:1.2vh;justify-content:flex-end}
-  #tabs button{font:inherit;font-size:2vh;font-weight:700;color:var(--sub);background:var(--panel);border:1px solid var(--line);
-    padding:.7vh 1.2vw;border-radius:5vh;cursor:pointer}
-  #tabs button.on{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+  /* 화면 바꾸기: 글씨 없는 바, 누르면 그 화면으로 (누르기 쉽게 위아래 여백) */
+  #tabs{display:flex;gap:.6vw;margin-top:0;justify-content:flex-end}
+  #tabs button{width:2.2vw;height:2.6vh;padding:0;border:0;background:none;cursor:pointer;position:relative}
+  #tabs button::after{content:"";position:absolute;left:0;right:0;top:50%;height:.5vh;margin-top:-.25vh;background:var(--line);border-radius:1vh}
+  #tabs button.on::after{background:var(--acc)}
 
   main{flex:1;min-height:0;position:relative;margin:2.2vh 0}
   .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
@@ -88,7 +88,8 @@
     .side{text-align:left;width:100%}
     #clock{display:none}
     #tabs{justify-content:flex-start;gap:6px;margin:0}
-    #tabs button{font-size:14px;padding:7px 14px;border-radius:20px}
+    #tabs button{width:36px;height:24px}
+    #tabs button::after{height:4px;margin-top:-2px;border-radius:2px}
     main{margin:16px 0}
     .slide{position:static;display:none;opacity:1;visibility:visible}
     .slide.on{display:block}
@@ -119,7 +120,7 @@
     </div>
     <div class="side">
       <div id="clock"></div>
-      <div id="tabs"><button>입주사</button><button>소개</button><button>입주 안내</button></div>
+      <div id="tabs"><button aria-label="입주사"></button><button aria-label="소개"></button><button aria-label="입주 안내"></button></div>
     </div>
   </header>
 
