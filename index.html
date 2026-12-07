@@ -13,7 +13,8 @@
 
   header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.6vh;border-bottom:1px solid var(--line)}
   .brand{display:flex;align-items:center;gap:1.4vw}
-  .brand img{height:7.5vh;background:#f2f2f2;border-radius:1.2vh;padding:.8vh;box-sizing:border-box}
+  .brand .logo{background:#f2f2f2;border-radius:1.2vh;padding:.8vh;line-height:0}
+  .brand .logo img{height:5.9vh;display:block}
   .brand small{display:block;font-size:2vh;font-weight:700;color:var(--acc);letter-spacing:.25em;margin-bottom:.4vh}
   .brand h1{margin:0;font-size:4.4vh;font-weight:800;letter-spacing:-.02em}
   .side{text-align:right}
@@ -22,12 +23,12 @@
 
   /* 화면 바꾸기: 글씨 없는 바, 누르면 그 화면으로 (누르기 쉽게 위아래 여백) */
   #tabs{display:flex;gap:.6vw;margin-top:0;justify-content:flex-end}
-  #tabs button{width:2.2vw;height:2.6vh;padding:0;border:0;background:none;cursor:pointer;position:relative}
+  #tabs button{width:2.2vw;height:2.6vh;padding:0;border:0;background:none;cursor:pointer;position:relative;outline:none;-webkit-tap-highlight-color:transparent}
   #tabs button::after{content:"";position:absolute;left:0;right:0;top:50%;height:.5vh;margin-top:-.25vh;background:var(--line);border-radius:1vh}
   #tabs button.on::after{background:var(--acc)}
 
   main{flex:1;min-height:0;position:relative;margin:2.2vh 0}
-  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+  .slide{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
   .slide.on{opacity:1;visibility:visible}
 
   /* A. 입주사 */
@@ -65,7 +66,7 @@
   .contact b{color:var(--text);font-size:3vh}
   .qrs{display:flex;gap:2.4vw}
   .qr{display:flex;align-items:center;gap:1vw;color:inherit;text-decoration:none}
-  .qr img{height:12vh;width:12vh;background:#fff;padding:.5vh;box-sizing:border-box;border-radius:.6vh}
+  .qr img{height:12vh;width:12vh;border-radius:.6vh}
   .qr div{font-size:2.5vh;font-weight:700;line-height:1.35}
   .qr div small{display:block;font-size:1.9vh;font-weight:500;color:var(--sub)}
   .qr.kakao div{color:var(--acc)}
@@ -84,7 +85,7 @@
     html,body{overflow:auto}
     .wrap{height:auto;padding:18px 16px}
     header{flex-direction:column;align-items:flex-start;gap:12px}
-    .brand img{height:44px;padding:5px;border-radius:8px} .brand small{font-size:11px} .brand h1{font-size:21px}
+    .brand .logo{padding:5px;border-radius:8px} .brand .logo img{height:34px} .brand small{font-size:11px} .brand h1{font-size:21px}
     .side{text-align:left;width:100%}
     #clock{display:none}
     #tabs{justify-content:flex-start;gap:6px;margin:0}
@@ -115,7 +116,7 @@
 <div class="wrap">
   <header>
     <div class="brand">
-      <img src="logo.png" alt="N+">
+      <div class="logo"><img src="logo.png" alt="N+"></div>
       <div><small>NULEARN PLUS</small><h1 id="title">함께 하는 입주사</h1></div>
     </div>
     <div class="side">
@@ -167,9 +168,9 @@
   <footer>
     <div class="contact">전화 문의<br><b>070-8898-8812</b></div>
     <div class="qrs">
-      <a class="qr" href="https://woofreeflow-code.github.io/nulearnplus-tv/"><img src="qr-list.svg" alt=""><div>입주사 명단<small>찾아보기</small></div></a>
-      <a class="qr" href="https://nulearnplus.notion.site/128899b5f38780489808cfc42d939f35"><img src="qr-about.svg" alt=""><div>뉴런플러스<small>홈페이지</small></div></a>
-      <a class="qr kakao" href="https://pf.kakao.com/_QxlxdGxj/chat"><img src="qr-kakao.svg" alt=""><div>카카오톡 문의<small>바로 채팅 연결</small></div></a>
+      <a class="qr" href="https://woofreeflow-code.github.io/nulearnplus-tv/"><img src="qr-list.png" alt=""><div>입주사 명단<small>찾아보기</small></div></a>
+      <a class="qr" href="https://nulearnplus.notion.site/128899b5f38780489808cfc42d939f35"><img src="qr-about.png" alt=""><div>뉴런플러스<small>홈페이지</small></div></a>
+      <a class="qr kakao" href="https://pf.kakao.com/_QxlxdGxj/chat"><img src="qr-kakao.png" alt=""><div>카카오톡 문의<small>바로 채팅 연결</small></div></a>
     </div>
   </footer>
 </div>
